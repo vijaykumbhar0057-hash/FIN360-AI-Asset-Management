@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "54807b8568174e95b53c",
+  "position": {
+    "x": 20,
+    "y": 350,
+    "z": 2000,
+    "width": 610,
+    "height": 350,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factor_exposures"
+                    }
+                  },
+                  "Property": "asset_id"
+                }
+              },
+              "queryRef": "factor_exposures.asset_id",
+              "nativeQueryRef": "asset_id",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factor_exposures"
+                    }
+                  },
+                  "Property": "Factor market loading"
+                }
+              },
+              "queryRef": "factor_exposures.Factor market loading",
+              "nativeQueryRef": "Factor market loading"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factor_exposures"
+                    }
+                  },
+                  "Property": "Factor size spread loading"
+                }
+              },
+              "queryRef": "factor_exposures.Factor size spread loading",
+              "nativeQueryRef": "Factor size spread loading"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Descriptive factor loadings | market and size proxy'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

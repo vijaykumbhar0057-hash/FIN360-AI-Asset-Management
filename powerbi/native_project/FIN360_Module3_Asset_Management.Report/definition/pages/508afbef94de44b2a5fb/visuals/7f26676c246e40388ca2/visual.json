@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "7f26676c246e40388ca2",
+  "position": {
+    "x": 20,
+    "y": 230,
+    "z": 6000,
+    "width": 615,
+    "height": 250,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocations"
+                    }
+                  },
+                  "Property": "strategy"
+                }
+              },
+              "queryRef": "allocations.strategy",
+              "nativeQueryRef": "strategy",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocations"
+                    }
+                  },
+                  "Property": "Fitted volatility"
+                }
+              },
+              "queryRef": "allocations.Fitted volatility",
+              "nativeQueryRef": "Fitted volatility"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocations"
+                    }
+                  },
+                  "Property": "Sample volatility"
+                }
+              },
+              "queryRef": "allocations.Sample volatility",
+              "nativeQueryRef": "Sample volatility"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocations"
+                    }
+                  },
+                  "Property": "Assumed expected return"
+                }
+              },
+              "queryRef": "allocations.Assumed expected return",
+              "nativeQueryRef": "Assumed expected return"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Strategy risk and assumed return | clear slicer to compare'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,2029 @@
+{
+  "name": "FIN360_Module3_Asset_Management",
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "market",
+        "lineageTag": "634cea86-faa9-4714-9964-2ce0465807b2",
+        "columns": [
+          {
+            "name": "month_end",
+            "dataType": "dateTime",
+            "sourceColumn": "month_end",
+            "summarizeBy": "none",
+            "lineageTag": "a91bf7a4-f8fe-4cd8-8c5c-f3e4bb92992b",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "N50",
+            "dataType": "double",
+            "sourceColumn": "N50",
+            "summarizeBy": "none",
+            "lineageTag": "409a4088-eecf-4e02-b2c8-8b0b1aaeced7",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NN50",
+            "dataType": "double",
+            "sourceColumn": "NN50",
+            "summarizeBy": "none",
+            "lineageTag": "bd8b066e-e862-45fb-9910-bffcb55bec72",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NM150",
+            "dataType": "double",
+            "sourceColumn": "NM150",
+            "summarizeBy": "none",
+            "lineageTag": "8e1403a2-bbfa-445c-8234-ada9c55ea6f5",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NS250",
+            "dataType": "double",
+            "sourceColumn": "NS250",
+            "summarizeBy": "none",
+            "lineageTag": "fb1b52ea-4cba-4083-a028-a32ebb898ce6",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "N500",
+            "dataType": "double",
+            "sourceColumn": "N500",
+            "summarizeBy": "none",
+            "lineageTag": "b160b798-4b71-41a6-948f-3a7fdecc1cb9",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "MODEL_PORTFOLIO",
+            "dataType": "double",
+            "sourceColumn": "MODEL_PORTFOLIO",
+            "summarizeBy": "none",
+            "lineageTag": "6705a75a-d642-42a7-a862-153c5d84554b",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "source_url",
+            "dataType": "string",
+            "sourceColumn": "source_url",
+            "summarizeBy": "none",
+            "lineageTag": "b2bf0eea-e4c1-4ef9-8016-45b41d23c180"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Historical months",
+            "expression": "COUNTROWS('market')",
+            "formatString": "0",
+            "lineageTag": "4d538a50-ad2e-4cc2-a091-8d40f5a22d18"
+          },
+          {
+            "name": "Monthly N50",
+            "expression": "SELECTEDVALUE('market'[N50])",
+            "formatString": "0.00%",
+            "lineageTag": "831b103c-7d76-45d8-b707-687adcb7e2f3"
+          },
+          {
+            "name": "Monthly N500",
+            "expression": "SELECTEDVALUE('market'[N500])",
+            "formatString": "0.00%",
+            "lineageTag": "e704da49-6721-4305-9b70-e4c363e93ad9"
+          },
+          {
+            "name": "Monthly MODEL_PORTFOLIO",
+            "expression": "SELECTEDVALUE('market'[MODEL_PORTFOLIO])",
+            "formatString": "0.00%",
+            "lineageTag": "d1a8830f-626d-4e99-b609-6a0bd13155f2"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "market",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\market.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"month_end\", \"N50\", \"NN50\", \"NM150\", \"NS250\", \"N500\", \"MODEL_PORTFOLIO\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"month_end\", type date}, {\"N50\", type number}, {\"NN50\", type number}, {\"NM150\", type number}, {\"NS250\", type number}, {\"N500\", type number}, {\"MODEL_PORTFOLIO\", type number}, {\"source_url\", type text}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"month_end\", \"N50\", \"NN50\", \"NM150\", \"NS250\", \"N500\", \"MODEL_PORTFOLIO\", \"source_url\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "assumptions",
+        "lineageTag": "f060101d-545c-4b5e-a45b-342096291df9",
+        "columns": [
+          {
+            "name": "parameter",
+            "dataType": "string",
+            "sourceColumn": "parameter",
+            "summarizeBy": "none",
+            "lineageTag": "1b2bbeee-c1fd-4590-a0a9-9ea7cfb3a28f"
+          },
+          {
+            "name": "value",
+            "dataType": "string",
+            "sourceColumn": "value",
+            "summarizeBy": "none",
+            "lineageTag": "7969173a-3064-4f91-ae8b-76358f7a67f2"
+          },
+          {
+            "name": "classification",
+            "dataType": "string",
+            "sourceColumn": "classification",
+            "summarizeBy": "none",
+            "lineageTag": "547d3c99-234c-4a22-a945-9a6456967e41"
+          },
+          {
+            "name": "source",
+            "dataType": "string",
+            "sourceColumn": "source",
+            "summarizeBy": "none",
+            "lineageTag": "2f299fd5-8b0d-499d-b32e-f0eb05f9b61c"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "assumptions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\assumptions.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Headers,",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"parameter\", type text}, {\"value\", type text}, {\"classification\", type text}, {\"source\", type text}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"parameter\", \"value\", \"classification\", \"source\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "covariance",
+        "lineageTag": "1232001e-a6cf-49d4-80c9-9d7259d3a145",
+        "columns": [
+          {
+            "name": "asset_i",
+            "dataType": "string",
+            "sourceColumn": "asset_i",
+            "summarizeBy": "none",
+            "lineageTag": "22fcc268-c363-421e-ae04-1317bb8bdfdb"
+          },
+          {
+            "name": "asset_j",
+            "dataType": "string",
+            "sourceColumn": "asset_j",
+            "summarizeBy": "none",
+            "lineageTag": "7ed7c44d-30c4-475b-8e7e-711c75c0bbbc"
+          },
+          {
+            "name": "sample_annual",
+            "dataType": "double",
+            "sourceColumn": "sample_annual",
+            "summarizeBy": "none",
+            "lineageTag": "c322cd40-6d58-472f-975f-50906eb799e5",
+            "formatString": "0.000000"
+          },
+          {
+            "name": "shrunk_annual",
+            "dataType": "double",
+            "sourceColumn": "shrunk_annual",
+            "summarizeBy": "none",
+            "lineageTag": "0b7ca0cb-dd37-4acf-8878-8de121f6be2d",
+            "formatString": "0.000000"
+          },
+          {
+            "name": "correlation",
+            "dataType": "double",
+            "sourceColumn": "correlation",
+            "summarizeBy": "none",
+            "lineageTag": "8e0a88c0-6671-4b3d-a7dd-cdcb5a2542cc",
+            "formatString": "0.0000"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "covariance",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\covariance.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"sample_annual\", \"shrunk_annual\", \"correlation\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"asset_i\", type text}, {\"asset_j\", type text}, {\"sample_annual\", type number}, {\"shrunk_annual\", type number}, {\"correlation\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"asset_i\", \"asset_j\", \"sample_annual\", \"shrunk_annual\", \"correlation\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "allocations",
+        "lineageTag": "10abfbc1-bf52-4fe3-817d-72ca9766d9a3",
+        "columns": [
+          {
+            "name": "strategy",
+            "dataType": "string",
+            "sourceColumn": "strategy",
+            "summarizeBy": "none",
+            "lineageTag": "4e3de0a8-4bca-4f32-9007-c068063177fb"
+          },
+          {
+            "name": "N50",
+            "dataType": "double",
+            "sourceColumn": "N50",
+            "summarizeBy": "none",
+            "lineageTag": "245e0ef0-85f9-4618-aee1-5152f90b7fe1",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NN50",
+            "dataType": "double",
+            "sourceColumn": "NN50",
+            "summarizeBy": "none",
+            "lineageTag": "5b150766-f842-44fd-9467-13b533e5bede",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NM150",
+            "dataType": "double",
+            "sourceColumn": "NM150",
+            "summarizeBy": "none",
+            "lineageTag": "38c6712f-93b3-4a9f-b695-e351b23f3cc1",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NS250",
+            "dataType": "double",
+            "sourceColumn": "NS250",
+            "summarizeBy": "none",
+            "lineageTag": "9e7cda55-7908-4c2a-88d5-b48d14c710f7",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "expected_annual",
+            "dataType": "double",
+            "sourceColumn": "expected_annual",
+            "summarizeBy": "none",
+            "lineageTag": "73eda4e2-f299-498b-b3ce-1e78ebbe256b",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "annual_vol",
+            "dataType": "double",
+            "sourceColumn": "annual_vol",
+            "summarizeBy": "none",
+            "lineageTag": "dcfad5b1-3bd0-4f6a-ab17-9aaf26607c8e",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "expected_sharpe",
+            "dataType": "double",
+            "sourceColumn": "expected_sharpe",
+            "summarizeBy": "none",
+            "lineageTag": "b953864b-b4cf-4388-b29d-ecabc77002d4",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "sample_vol",
+            "dataType": "double",
+            "sourceColumn": "sample_vol",
+            "summarizeBy": "none",
+            "lineageTag": "d50b3896-b6d6-4d9e-bd23-ad2221e24555",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "N50_risk_share",
+            "dataType": "double",
+            "sourceColumn": "N50_risk_share",
+            "summarizeBy": "none",
+            "lineageTag": "dbf59360-ed28-4edd-b695-efec76ea5280",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NN50_risk_share",
+            "dataType": "double",
+            "sourceColumn": "NN50_risk_share",
+            "summarizeBy": "none",
+            "lineageTag": "807c79fe-4949-41c1-ae58-79a8cd3fb1ed",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NM150_risk_share",
+            "dataType": "double",
+            "sourceColumn": "NM150_risk_share",
+            "summarizeBy": "none",
+            "lineageTag": "f7f1610f-ee54-42ae-82b7-d1d66cf751a4",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NS250_risk_share",
+            "dataType": "double",
+            "sourceColumn": "NS250_risk_share",
+            "summarizeBy": "none",
+            "lineageTag": "a81b26cc-37c9-4486-b95d-d40939c84be7",
+            "formatString": "0.00%"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Fitted volatility",
+            "expression": "SELECTEDVALUE('allocations'[annual_vol])",
+            "formatString": "0.00%",
+            "lineageTag": "c223dc39-9a81-4207-a21a-a4abf0bd3a90"
+          },
+          {
+            "name": "Sample volatility",
+            "expression": "SELECTEDVALUE('allocations'[sample_vol])",
+            "formatString": "0.00%",
+            "lineageTag": "403c942d-a42a-4079-abdc-c13afe35a13c"
+          },
+          {
+            "name": "Assumed expected return",
+            "expression": "SELECTEDVALUE('allocations'[expected_annual])",
+            "formatString": "0.00%",
+            "lineageTag": "428943bf-029d-482d-9fcd-47338dbc8a81"
+          },
+          {
+            "name": "Selected fitted volatility",
+            "expression": "IF(ISFILTERED('allocations'[strategy]), SELECTEDVALUE('allocations'[annual_vol]), CALCULATE(SELECTEDVALUE('allocations'[annual_vol]), 'allocations'[strategy] = \"GMV_capped\"))",
+            "formatString": "0.00%",
+            "lineageTag": "6d7d972c-cc4a-4287-9ad9-72cd370ca2f7"
+          },
+          {
+            "name": "Selected sample volatility",
+            "expression": "IF(ISFILTERED('allocations'[strategy]), SELECTEDVALUE('allocations'[sample_vol]), CALCULATE(SELECTEDVALUE('allocations'[sample_vol]), 'allocations'[strategy] = \"GMV_capped\"))",
+            "formatString": "0.00%",
+            "lineageTag": "314b6f80-3140-4e7c-badc-a400fc4454f7"
+          },
+          {
+            "name": "Selected expected return",
+            "expression": "IF(ISFILTERED('allocations'[strategy]), SELECTEDVALUE('allocations'[expected_annual]), CALCULATE(SELECTEDVALUE('allocations'[expected_annual]), 'allocations'[strategy] = \"GMV_capped\"))",
+            "formatString": "0.00%",
+            "lineageTag": "190d4351-4003-44f6-ada3-b87a295965d0"
+          },
+          {
+            "name": "Selected expected Sharpe",
+            "expression": "IF(ISFILTERED('allocations'[strategy]), SELECTEDVALUE('allocations'[expected_sharpe]), CALCULATE(SELECTEDVALUE('allocations'[expected_sharpe]), 'allocations'[strategy] = \"GMV_capped\"))",
+            "formatString": "0.0000",
+            "lineageTag": "1c4c540f-3a0d-4ca2-ae91-873aa09f94db"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "allocations",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\allocations.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"N50\", \"NN50\", \"NM150\", \"NS250\", \"expected_annual\", \"annual_vol\", \"expected_sharpe\", \"sample_vol\", \"N50_risk_share\", \"NN50_risk_share\", \"NM150_risk_share\", \"NS250_risk_share\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"strategy\", type text}, {\"N50\", type number}, {\"NN50\", type number}, {\"NM150\", type number}, {\"NS250\", type number}, {\"expected_annual\", type number}, {\"annual_vol\", type number}, {\"expected_sharpe\", type number}, {\"sample_vol\", type number}, {\"N50_risk_share\", type number}, {\"NN50_risk_share\", type number}, {\"NM150_risk_share\", type number}, {\"NS250_risk_share\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"strategy\", \"N50\", \"NN50\", \"NM150\", \"NS250\", \"expected_annual\", \"annual_vol\", \"expected_sharpe\", \"sample_vol\", \"N50_risk_share\", \"NN50_risk_share\", \"NM150_risk_share\", \"NS250_risk_share\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "efficient_frontier",
+        "lineageTag": "6b67c6cb-6e14-46ac-9d0f-e8dbaa9a39fe",
+        "columns": [
+          {
+            "name": "strategy",
+            "dataType": "string",
+            "sourceColumn": "strategy",
+            "summarizeBy": "none",
+            "lineageTag": "7f552665-a98d-4d4c-85e3-d6603ae6df1a"
+          },
+          {
+            "name": "N50",
+            "dataType": "double",
+            "sourceColumn": "N50",
+            "summarizeBy": "none",
+            "lineageTag": "482a83f6-8f28-4b18-bb85-1d794767b10a",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NN50",
+            "dataType": "double",
+            "sourceColumn": "NN50",
+            "summarizeBy": "none",
+            "lineageTag": "981f9dd1-d452-45a6-a911-5ad4b0a7e304",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NM150",
+            "dataType": "double",
+            "sourceColumn": "NM150",
+            "summarizeBy": "none",
+            "lineageTag": "59900ff5-b977-4c1c-a1db-56934799c669",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NS250",
+            "dataType": "double",
+            "sourceColumn": "NS250",
+            "summarizeBy": "none",
+            "lineageTag": "e020a076-e555-4e31-b96e-2ee1a5050e8d",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "expected_annual",
+            "dataType": "double",
+            "sourceColumn": "expected_annual",
+            "summarizeBy": "none",
+            "lineageTag": "280244b8-bd86-4640-b358-0602f16f438c",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "annual_vol",
+            "dataType": "double",
+            "sourceColumn": "annual_vol",
+            "summarizeBy": "none",
+            "lineageTag": "e8de7283-b9fb-496e-9a5a-557fdf60db26",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "expected_sharpe",
+            "dataType": "double",
+            "sourceColumn": "expected_sharpe",
+            "summarizeBy": "none",
+            "lineageTag": "bf373b06-6682-4e0e-9e79-7318152fdff3",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "sample_vol",
+            "dataType": "double",
+            "sourceColumn": "sample_vol",
+            "summarizeBy": "none",
+            "lineageTag": "2137409f-a0aa-4466-889b-40497ed79264",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "N50_risk_share",
+            "dataType": "double",
+            "sourceColumn": "N50_risk_share",
+            "summarizeBy": "none",
+            "lineageTag": "64c68119-06ab-4050-afef-748cdb206d56",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NN50_risk_share",
+            "dataType": "double",
+            "sourceColumn": "NN50_risk_share",
+            "summarizeBy": "none",
+            "lineageTag": "d9c723b2-d5bd-490f-b92b-e2514c14062c",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NM150_risk_share",
+            "dataType": "double",
+            "sourceColumn": "NM150_risk_share",
+            "summarizeBy": "none",
+            "lineageTag": "202b0982-5971-4089-82a5-f43948503285",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NS250_risk_share",
+            "dataType": "double",
+            "sourceColumn": "NS250_risk_share",
+            "summarizeBy": "none",
+            "lineageTag": "5507f624-530c-4051-9ee8-df29105045f9",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "target",
+            "dataType": "double",
+            "sourceColumn": "target",
+            "summarizeBy": "none",
+            "lineageTag": "f2315474-992b-4d13-9936-8b124c47d023",
+            "formatString": "0.00%"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Frontier volatility",
+            "expression": "SELECTEDVALUE('efficient_frontier'[annual_vol])",
+            "formatString": "0.00%",
+            "lineageTag": "ae7cf7a5-724e-4380-ba2d-9d888dac1cd5"
+          },
+          {
+            "name": "Frontier expected return",
+            "expression": "SELECTEDVALUE('efficient_frontier'[expected_annual])",
+            "formatString": "0.00%",
+            "lineageTag": "35fc6ba8-4608-477f-adac-b36fac2eb439"
+          },
+          {
+            "name": "Frontier sample volatility",
+            "expression": "SELECTEDVALUE('efficient_frontier'[sample_vol])",
+            "formatString": "0.00%",
+            "lineageTag": "835700e7-8f46-4ed9-a0ac-259cf529f70e"
+          },
+          {
+            "name": "Frontier points",
+            "expression": "COUNTROWS('efficient_frontier')",
+            "formatString": "0",
+            "lineageTag": "126c105e-df78-4e1a-90d6-6667d309f5a4"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "efficient_frontier",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\efficient_frontier.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"N50\", \"NN50\", \"NM150\", \"NS250\", \"expected_annual\", \"annual_vol\", \"expected_sharpe\", \"sample_vol\", \"N50_risk_share\", \"NN50_risk_share\", \"NM150_risk_share\", \"NS250_risk_share\", \"target\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"strategy\", type text}, {\"N50\", type number}, {\"NN50\", type number}, {\"NM150\", type number}, {\"NS250\", type number}, {\"expected_annual\", type number}, {\"annual_vol\", type number}, {\"expected_sharpe\", type number}, {\"sample_vol\", type number}, {\"N50_risk_share\", type number}, {\"NN50_risk_share\", type number}, {\"NM150_risk_share\", type number}, {\"NS250_risk_share\", type number}, {\"target\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"strategy\", \"N50\", \"NN50\", \"NM150\", \"NS250\", \"expected_annual\", \"annual_vol\", \"expected_sharpe\", \"sample_vol\", \"N50_risk_share\", \"NN50_risk_share\", \"NM150_risk_share\", \"NS250_risk_share\", \"target\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "allocation_sensitivity",
+        "lineageTag": "6a02e1eb-403a-42fb-b25c-29ea49a44b8f",
+        "columns": [
+          {
+            "name": "shrinkage",
+            "dataType": "double",
+            "sourceColumn": "shrinkage",
+            "summarizeBy": "none",
+            "lineageTag": "596b6d6b-17cb-4622-a26f-9152715f1e82",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "condition_inf",
+            "dataType": "double",
+            "sourceColumn": "condition_inf",
+            "summarizeBy": "none",
+            "lineageTag": "aa032139-f3ad-4f4b-98a4-84aaff0a6fb0",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "strategy",
+            "dataType": "string",
+            "sourceColumn": "strategy",
+            "summarizeBy": "none",
+            "lineageTag": "bc294b26-73b6-4cac-9dc4-9ba7d8d57fa8"
+          },
+          {
+            "name": "N50",
+            "dataType": "double",
+            "sourceColumn": "N50",
+            "summarizeBy": "none",
+            "lineageTag": "a69c37e6-ecf5-47a6-bc06-70c71f0c75e0",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NN50",
+            "dataType": "double",
+            "sourceColumn": "NN50",
+            "summarizeBy": "none",
+            "lineageTag": "15d81679-7d2a-42ec-85c4-532a38e15cbe",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NM150",
+            "dataType": "double",
+            "sourceColumn": "NM150",
+            "summarizeBy": "none",
+            "lineageTag": "7d7f519b-e092-4f30-a874-0c256210bb84",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NS250",
+            "dataType": "double",
+            "sourceColumn": "NS250",
+            "summarizeBy": "none",
+            "lineageTag": "56c4b400-df23-4285-8cec-c183a95a8d17",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "expected_annual",
+            "dataType": "double",
+            "sourceColumn": "expected_annual",
+            "summarizeBy": "none",
+            "lineageTag": "06745ad4-842b-44ec-ab3b-72fe8fe92794",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "annual_vol",
+            "dataType": "double",
+            "sourceColumn": "annual_vol",
+            "summarizeBy": "none",
+            "lineageTag": "8e4de981-9754-49b8-a77c-e26aa4714d53",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "expected_sharpe",
+            "dataType": "double",
+            "sourceColumn": "expected_sharpe",
+            "summarizeBy": "none",
+            "lineageTag": "bb2ac46c-ca75-4e2c-9cf3-81fc9a1b1143",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "sample_vol",
+            "dataType": "double",
+            "sourceColumn": "sample_vol",
+            "summarizeBy": "none",
+            "lineageTag": "27cd5dcd-6553-44d6-8a3d-00c61680c42a",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "N50_risk_share",
+            "dataType": "double",
+            "sourceColumn": "N50_risk_share",
+            "summarizeBy": "none",
+            "lineageTag": "f62a4fed-9739-41e0-b203-da08e60542ed",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NN50_risk_share",
+            "dataType": "double",
+            "sourceColumn": "NN50_risk_share",
+            "summarizeBy": "none",
+            "lineageTag": "3afc3891-2282-40e1-a528-42486f399729",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NM150_risk_share",
+            "dataType": "double",
+            "sourceColumn": "NM150_risk_share",
+            "summarizeBy": "none",
+            "lineageTag": "09fe6962-5e60-4acd-845f-d462bc3f6f48",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NS250_risk_share",
+            "dataType": "double",
+            "sourceColumn": "NS250_risk_share",
+            "summarizeBy": "none",
+            "lineageTag": "45dd538a-f319-4cea-984a-a44a4abb9f01",
+            "formatString": "0.00%"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "allocation_sensitivity",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\allocation_sensitivity.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"shrinkage\", \"condition_inf\", \"N50\", \"NN50\", \"NM150\", \"NS250\", \"expected_annual\", \"annual_vol\", \"expected_sharpe\", \"sample_vol\", \"N50_risk_share\", \"NN50_risk_share\", \"NM150_risk_share\", \"NS250_risk_share\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"shrinkage\", type number}, {\"condition_inf\", type number}, {\"strategy\", type text}, {\"N50\", type number}, {\"NN50\", type number}, {\"NM150\", type number}, {\"NS250\", type number}, {\"expected_annual\", type number}, {\"annual_vol\", type number}, {\"expected_sharpe\", type number}, {\"sample_vol\", type number}, {\"N50_risk_share\", type number}, {\"NN50_risk_share\", type number}, {\"NM150_risk_share\", type number}, {\"NS250_risk_share\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"shrinkage\", \"condition_inf\", \"strategy\", \"N50\", \"NN50\", \"NM150\", \"NS250\", \"expected_annual\", \"annual_vol\", \"expected_sharpe\", \"sample_vol\", \"N50_risk_share\", \"NN50_risk_share\", \"NM150_risk_share\", \"NS250_risk_share\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "capital_allocation_line",
+        "lineageTag": "e86ab256-7607-4c80-aa5c-6a97a78e0290",
+        "columns": [
+          {
+            "name": "risky_weight",
+            "dataType": "double",
+            "sourceColumn": "risky_weight",
+            "summarizeBy": "none",
+            "lineageTag": "df9f6d4b-6679-46c4-b543-5091f4d62c43",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "cash_weight",
+            "dataType": "double",
+            "sourceColumn": "cash_weight",
+            "summarizeBy": "none",
+            "lineageTag": "04d15633-5bb8-447c-a856-0b860c28ed12",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "expected_annual",
+            "dataType": "double",
+            "sourceColumn": "expected_annual",
+            "summarizeBy": "none",
+            "lineageTag": "cb06c750-1d63-49f0-bda2-2d71339561c3",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "annual_vol",
+            "dataType": "double",
+            "sourceColumn": "annual_vol",
+            "summarizeBy": "none",
+            "lineageTag": "0ecef450-46a0-43b5-ae0f-4427482c864c",
+            "formatString": "0.00%"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "capital_allocation_line",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\capital_allocation_line.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"risky_weight\", \"cash_weight\", \"expected_annual\", \"annual_vol\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"risky_weight\", type number}, {\"cash_weight\", type number}, {\"expected_annual\", type number}, {\"annual_vol\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"risky_weight\", \"cash_weight\", \"expected_annual\", \"annual_vol\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "performance",
+        "lineageTag": "608fa616-15ea-4b20-a98c-adef6163dd75",
+        "columns": [
+          {
+            "name": "asset_id",
+            "dataType": "string",
+            "sourceColumn": "asset_id",
+            "summarizeBy": "none",
+            "lineageTag": "a0fa34ad-537b-491c-a87f-e1a6fb6498bf"
+          },
+          {
+            "name": "months",
+            "dataType": "int64",
+            "sourceColumn": "months",
+            "summarizeBy": "none",
+            "lineageTag": "6ed42f7b-4b1a-4f28-a335-50717ef41801",
+            "formatString": "0"
+          },
+          {
+            "name": "cumulative",
+            "dataType": "double",
+            "sourceColumn": "cumulative",
+            "summarizeBy": "none",
+            "lineageTag": "c42e8675-5d9f-4f6e-a571-e3f5cb301904",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "cagr",
+            "dataType": "double",
+            "sourceColumn": "cagr",
+            "summarizeBy": "none",
+            "lineageTag": "e117bee3-4535-4bac-879f-7bd38fdd08d8",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "annual_arithmetic",
+            "dataType": "double",
+            "sourceColumn": "annual_arithmetic",
+            "summarizeBy": "none",
+            "lineageTag": "a9d4a27b-b8df-42d0-9f8c-19e9cab7de50",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "annual_vol",
+            "dataType": "double",
+            "sourceColumn": "annual_vol",
+            "summarizeBy": "none",
+            "lineageTag": "9434703d-c9f0-4ff4-8d3b-550bc42a13b7",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "benchmark_cagr",
+            "dataType": "double",
+            "sourceColumn": "benchmark_cagr",
+            "summarizeBy": "none",
+            "lineageTag": "85c1a283-4b9d-4d80-a634-adc933e20385",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "beta",
+            "dataType": "double",
+            "sourceColumn": "beta",
+            "summarizeBy": "none",
+            "lineageTag": "716e605d-db9a-4ebf-911d-96d7eebb8800",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "jensen_alpha_annual",
+            "dataType": "double",
+            "sourceColumn": "jensen_alpha_annual",
+            "summarizeBy": "none",
+            "lineageTag": "5c9bc930-805b-4e63-8f8a-5e8235b0ce80",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "capm_fitted_return_annual",
+            "dataType": "double",
+            "sourceColumn": "capm_fitted_return_annual",
+            "summarizeBy": "none",
+            "lineageTag": "95585188-80d5-4baf-8f2a-e84f7330f09a",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "sharpe",
+            "dataType": "double",
+            "sourceColumn": "sharpe",
+            "summarizeBy": "none",
+            "lineageTag": "3afa3286-2cfc-4c02-9a12-35ac47db8a42",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "sortino",
+            "dataType": "double",
+            "sourceColumn": "sortino",
+            "summarizeBy": "none",
+            "lineageTag": "bc2ede6b-dcd1-4245-ac89-7c1b5d287423",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "treynor",
+            "dataType": "double",
+            "sourceColumn": "treynor",
+            "summarizeBy": "none",
+            "lineageTag": "68649e81-84c6-4dc5-bda6-0aab4033f5ec",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "tracking_error",
+            "dataType": "double",
+            "sourceColumn": "tracking_error",
+            "summarizeBy": "none",
+            "lineageTag": "b66c294a-5a90-4b5b-b026-a83184a1c641",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "information_ratio",
+            "dataType": "double",
+            "sourceColumn": "information_ratio",
+            "summarizeBy": "none",
+            "lineageTag": "14fdd5f9-b788-443e-b3be-54c866a9ad71",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "max_drawdown",
+            "dataType": "double",
+            "sourceColumn": "max_drawdown",
+            "summarizeBy": "none",
+            "lineageTag": "f4d47901-64b6-4df0-af4b-0794603b4465",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "downside_dev",
+            "dataType": "double",
+            "sourceColumn": "downside_dev",
+            "summarizeBy": "none",
+            "lineageTag": "5f806ac1-1f82-4460-a0eb-e0dfe8b4f2a8",
+            "formatString": "0.00%"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Historical cagr",
+            "expression": "SELECTEDVALUE('performance'[cagr])",
+            "formatString": "0.00%",
+            "lineageTag": "f8519c9e-fa49-4843-bd41-dd7a16f5adba"
+          },
+          {
+            "name": "Historical annual vol",
+            "expression": "SELECTEDVALUE('performance'[annual_vol])",
+            "formatString": "0.00%",
+            "lineageTag": "07fa587e-4737-4ae7-992c-dc603ff3766f"
+          },
+          {
+            "name": "Historical beta",
+            "expression": "SELECTEDVALUE('performance'[beta])",
+            "formatString": "0.0000",
+            "lineageTag": "00a74922-aaca-4940-a326-b83692f49aa5"
+          },
+          {
+            "name": "Historical sharpe",
+            "expression": "SELECTEDVALUE('performance'[sharpe])",
+            "formatString": "0.0000",
+            "lineageTag": "c488a505-f35a-4db1-ab5b-db44f43958c8"
+          },
+          {
+            "name": "Historical sortino",
+            "expression": "SELECTEDVALUE('performance'[sortino])",
+            "formatString": "0.0000",
+            "lineageTag": "6957faf6-303e-4dc5-ba8e-a7f3d2750341"
+          },
+          {
+            "name": "Historical jensen alpha annual",
+            "expression": "SELECTEDVALUE('performance'[jensen_alpha_annual])",
+            "formatString": "0.00%",
+            "lineageTag": "0a9751da-dc02-462f-9101-d54eb7bfb36c"
+          },
+          {
+            "name": "Historical information ratio",
+            "expression": "SELECTEDVALUE('performance'[information_ratio])",
+            "formatString": "0.0000",
+            "lineageTag": "2b6c0d88-657e-42cf-a7a3-ad08ed143764"
+          },
+          {
+            "name": "Portfolio cagr",
+            "expression": "IF(ISFILTERED('performance'[asset_id]), SELECTEDVALUE('performance'[cagr]), CALCULATE(SELECTEDVALUE('performance'[cagr]), 'performance'[asset_id] = \"MODEL_PORTFOLIO\"))",
+            "formatString": "0.00%",
+            "lineageTag": "6e0f8c2a-4a8f-444e-9284-80a879c72ae4"
+          },
+          {
+            "name": "Portfolio annual vol",
+            "expression": "IF(ISFILTERED('performance'[asset_id]), SELECTEDVALUE('performance'[annual_vol]), CALCULATE(SELECTEDVALUE('performance'[annual_vol]), 'performance'[asset_id] = \"MODEL_PORTFOLIO\"))",
+            "formatString": "0.00%",
+            "lineageTag": "b16ffe51-b2be-4b95-be6d-0657c8fdaa9d"
+          },
+          {
+            "name": "Portfolio beta",
+            "expression": "IF(ISFILTERED('performance'[asset_id]), SELECTEDVALUE('performance'[beta]), CALCULATE(SELECTEDVALUE('performance'[beta]), 'performance'[asset_id] = \"MODEL_PORTFOLIO\"))",
+            "formatString": "0.0000",
+            "lineageTag": "5c0bef0f-8484-46a8-9560-b0c59099cdd1"
+          },
+          {
+            "name": "Portfolio sharpe",
+            "expression": "IF(ISFILTERED('performance'[asset_id]), SELECTEDVALUE('performance'[sharpe]), CALCULATE(SELECTEDVALUE('performance'[sharpe]), 'performance'[asset_id] = \"MODEL_PORTFOLIO\"))",
+            "formatString": "0.0000",
+            "lineageTag": "4fe89af0-51d0-434e-962b-bc342f553119"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "performance",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\performance.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"months\", \"cumulative\", \"cagr\", \"annual_arithmetic\", \"annual_vol\", \"benchmark_cagr\", \"beta\", \"jensen_alpha_annual\", \"capm_fitted_return_annual\", \"sharpe\", \"sortino\", \"treynor\", \"tracking_error\", \"information_ratio\", \"max_drawdown\", \"downside_dev\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"asset_id\", type text}, {\"months\", Int64.Type}, {\"cumulative\", type number}, {\"cagr\", type number}, {\"annual_arithmetic\", type number}, {\"annual_vol\", type number}, {\"benchmark_cagr\", type number}, {\"beta\", type number}, {\"jensen_alpha_annual\", type number}, {\"capm_fitted_return_annual\", type number}, {\"sharpe\", type number}, {\"sortino\", type number}, {\"treynor\", type number}, {\"tracking_error\", type number}, {\"information_ratio\", type number}, {\"max_drawdown\", type number}, {\"downside_dev\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"asset_id\", \"months\", \"cumulative\", \"cagr\", \"annual_arithmetic\", \"annual_vol\", \"benchmark_cagr\", \"beta\", \"jensen_alpha_annual\", \"capm_fitted_return_annual\", \"sharpe\", \"sortino\", \"treynor\", \"tracking_error\", \"information_ratio\", \"max_drawdown\", \"downside_dev\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "factor_exposures",
+        "lineageTag": "c372445d-86ca-47bf-87c9-c9e940477119",
+        "columns": [
+          {
+            "name": "asset_id",
+            "dataType": "string",
+            "sourceColumn": "asset_id",
+            "summarizeBy": "none",
+            "lineageTag": "13ef1dc5-0133-4c50-b088-c85e89498a71"
+          },
+          {
+            "name": "intercept_annual",
+            "dataType": "double",
+            "sourceColumn": "intercept_annual",
+            "summarizeBy": "none",
+            "lineageTag": "90c10c3b-d94b-432a-ab92-ed4c9d24eb34",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "market_loading",
+            "dataType": "double",
+            "sourceColumn": "market_loading",
+            "summarizeBy": "none",
+            "lineageTag": "fdb3db79-b2f9-4054-9a47-3242d1f30fb7",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "size_spread_loading",
+            "dataType": "double",
+            "sourceColumn": "size_spread_loading",
+            "summarizeBy": "none",
+            "lineageTag": "25409cdd-f59c-4a58-8eb7-b249e1019b47",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "r_squared",
+            "dataType": "double",
+            "sourceColumn": "r_squared",
+            "summarizeBy": "none",
+            "lineageTag": "4c2ecaac-9208-4fb4-84dd-cac6bc518e51",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "observations",
+            "dataType": "int64",
+            "sourceColumn": "observations",
+            "summarizeBy": "none",
+            "lineageTag": "461b2956-76e9-4cb4-9b1e-3407af9320c4",
+            "formatString": "0"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Factor market loading",
+            "expression": "SELECTEDVALUE('factor_exposures'[market_loading])",
+            "formatString": "0.0000",
+            "lineageTag": "60002ad5-6844-418b-b99c-648436b04d55"
+          },
+          {
+            "name": "Factor size spread loading",
+            "expression": "SELECTEDVALUE('factor_exposures'[size_spread_loading])",
+            "formatString": "0.0000",
+            "lineageTag": "659bd6d5-5f38-4662-9b37-114b0aa50028"
+          },
+          {
+            "name": "Factor r squared",
+            "expression": "SELECTEDVALUE('factor_exposures'[r_squared])",
+            "formatString": "0.00%",
+            "lineageTag": "a57d59dc-7f85-4fc1-8a7f-a5ad7bc023b3"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "factor_exposures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\factor_exposures.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"intercept_annual\", \"market_loading\", \"size_spread_loading\", \"r_squared\", \"observations\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"asset_id\", type text}, {\"intercept_annual\", type number}, {\"market_loading\", type number}, {\"size_spread_loading\", type number}, {\"r_squared\", type number}, {\"observations\", Int64.Type}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"asset_id\", \"intercept_annual\", \"market_loading\", \"size_spread_loading\", \"r_squared\", \"observations\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "tail_risk",
+        "lineageTag": "a41b3e09-4ac7-4145-b05f-0f5b7f205d08",
+        "columns": [
+          {
+            "name": "method",
+            "dataType": "string",
+            "sourceColumn": "method",
+            "summarizeBy": "none",
+            "lineageTag": "71adf0d2-ea41-4311-a506-312b70da4da1"
+          },
+          {
+            "name": "var",
+            "dataType": "double",
+            "sourceColumn": "var",
+            "summarizeBy": "none",
+            "lineageTag": "612c94e3-d155-4206-89d3-03f42edcce83",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "expected_shortfall",
+            "dataType": "double",
+            "sourceColumn": "expected_shortfall",
+            "summarizeBy": "none",
+            "lineageTag": "829f9894-42de-47a2-96c2-6ec0a1e498c0",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "confidence",
+            "dataType": "double",
+            "sourceColumn": "confidence",
+            "summarizeBy": "none",
+            "lineageTag": "fbf223c5-50fb-4d9a-bfc0-93eefe8d60e6",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "horizon",
+            "dataType": "string",
+            "sourceColumn": "horizon",
+            "summarizeBy": "none",
+            "lineageTag": "eac95307-ffa7-4fb8-91b1-cd4217589216"
+          },
+          {
+            "name": "var_inr",
+            "dataType": "double",
+            "sourceColumn": "var_inr",
+            "summarizeBy": "none",
+            "lineageTag": "f94160ec-5047-4a2c-98b4-5243f4fbbba1",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "es_inr",
+            "dataType": "double",
+            "sourceColumn": "es_inr",
+            "summarizeBy": "none",
+            "lineageTag": "f5ad4cc0-0eb5-41fd-a475-dd8b10da6292",
+            "formatString": "#,0.00"
+          }
+        ],
+        "measures": [
+          {
+            "name": "VaR 95%",
+            "expression": "SELECTEDVALUE('tail_risk'[var])",
+            "formatString": "0.00%",
+            "lineageTag": "5fca0196-bce6-4274-b289-5c6f33d74b02"
+          },
+          {
+            "name": "Expected shortfall 95%",
+            "expression": "SELECTEDVALUE('tail_risk'[expected_shortfall])",
+            "formatString": "0.00%",
+            "lineageTag": "7861fff9-b05d-48fd-a8bf-04fe1a3b171a"
+          },
+          {
+            "name": "Selected one month VaR",
+            "expression": "IF(ISFILTERED('tail_risk'[method]), SELECTEDVALUE('tail_risk'[var]), CALCULATE(SELECTEDVALUE('tail_risk'[var]), 'tail_risk'[method] = \"historical_linear_quantile_fractional_tail\"))",
+            "formatString": "0.00%",
+            "lineageTag": "65747455-e0a7-497c-90d8-d0bc8caa2b87"
+          },
+          {
+            "name": "Selected one month ES",
+            "expression": "IF(ISFILTERED('tail_risk'[method]), SELECTEDVALUE('tail_risk'[expected_shortfall]), CALCULATE(SELECTEDVALUE('tail_risk'[expected_shortfall]), 'tail_risk'[method] = \"historical_linear_quantile_fractional_tail\"))",
+            "formatString": "0.00%",
+            "lineageTag": "90f360df-308e-479c-8429-f1bdc5f7b498"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "tail_risk",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\tail_risk.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"var\", \"expected_shortfall\", \"confidence\", \"var_inr\", \"es_inr\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"method\", type text}, {\"var\", type number}, {\"expected_shortfall\", type number}, {\"confidence\", type number}, {\"horizon\", type text}, {\"var_inr\", type number}, {\"es_inr\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"method\", \"var\", \"expected_shortfall\", \"confidence\", \"horizon\", \"var_inr\", \"es_inr\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "stress_tests",
+        "lineageTag": "82dffe4c-a101-49ca-b44c-1a961094bc14",
+        "columns": [
+          {
+            "name": "scenario",
+            "dataType": "string",
+            "sourceColumn": "scenario",
+            "summarizeBy": "none",
+            "lineageTag": "c4af7450-190b-4d29-aed6-5856b2970e2e"
+          },
+          {
+            "name": "N50",
+            "dataType": "double",
+            "sourceColumn": "N50",
+            "summarizeBy": "none",
+            "lineageTag": "e7261673-2ae3-4ce5-a5ec-7d31942fe1a4",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NN50",
+            "dataType": "double",
+            "sourceColumn": "NN50",
+            "summarizeBy": "none",
+            "lineageTag": "dae89a57-346d-4cda-9813-880d5c13fdc2",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NM150",
+            "dataType": "double",
+            "sourceColumn": "NM150",
+            "summarizeBy": "none",
+            "lineageTag": "6e5bdc1b-c01a-4409-a047-137b91e63011",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NS250",
+            "dataType": "double",
+            "sourceColumn": "NS250",
+            "summarizeBy": "none",
+            "lineageTag": "dad8c432-4ccd-4c23-ad93-45a51ab99f6c",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "portfolio_return",
+            "dataType": "double",
+            "sourceColumn": "portfolio_return",
+            "summarizeBy": "none",
+            "lineageTag": "74753dc6-445c-4d24-bc91-bf175835aa20",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "pnl_inr",
+            "dataType": "double",
+            "sourceColumn": "pnl_inr",
+            "summarizeBy": "none",
+            "lineageTag": "dfc910df-423b-44ef-833b-dc0ed8dccb0a",
+            "formatString": "#,0.00"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Stress PnL INR",
+            "expression": "SELECTEDVALUE('stress_tests'[pnl_inr])",
+            "formatString": "#,0.00",
+            "lineageTag": "3b8237db-396d-498a-9676-0f588df4d8dc"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "stress_tests",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\stress_tests.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"N50\", \"NN50\", \"NM150\", \"NS250\", \"portfolio_return\", \"pnl_inr\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"scenario\", type text}, {\"N50\", type number}, {\"NN50\", type number}, {\"NM150\", type number}, {\"NS250\", type number}, {\"portfolio_return\", type number}, {\"pnl_inr\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"scenario\", \"N50\", \"NN50\", \"NM150\", \"NS250\", \"portfolio_return\", \"pnl_inr\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fund_comparison",
+        "lineageTag": "425cda8f-9233-4c83-911b-c30e545052ba",
+        "columns": [
+          {
+            "name": "fund",
+            "dataType": "string",
+            "sourceColumn": "fund",
+            "summarizeBy": "none",
+            "lineageTag": "2ec4d602-ab24-4c6a-973b-46427e6667fb"
+          },
+          {
+            "name": "plan",
+            "dataType": "string",
+            "sourceColumn": "plan",
+            "summarizeBy": "none",
+            "lineageTag": "f53a7fa8-4623-4bf4-a911-43bd625c9e5a"
+          },
+          {
+            "name": "as_of",
+            "dataType": "dateTime",
+            "sourceColumn": "as_of",
+            "summarizeBy": "none",
+            "lineageTag": "585ece20-7abb-4cdb-ad6c-3bc4b7c87750",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "nav_inr",
+            "dataType": "double",
+            "sourceColumn": "nav_inr",
+            "summarizeBy": "none",
+            "lineageTag": "e4ad0444-5a5a-4aaf-99fa-f36349db2c91",
+            "formatString": "#,0.0000"
+          },
+          {
+            "name": "ter_pct",
+            "dataType": "double",
+            "sourceColumn": "ter_pct",
+            "summarizeBy": "none",
+            "lineageTag": "438827c6-cf6c-4dad-a3a2-62c48648bb90",
+            "formatString": "0.00"
+          },
+          {
+            "name": "aum_cr",
+            "dataType": "double",
+            "sourceColumn": "aum_cr",
+            "summarizeBy": "none",
+            "lineageTag": "6a07ae66-cbb1-4173-ab16-9602d8acc31a",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "period_years",
+            "dataType": "int64",
+            "sourceColumn": "period_years",
+            "summarizeBy": "none",
+            "lineageTag": "2b41521b-a85b-4dc6-ba29-ac43b2bda31a",
+            "formatString": "0"
+          },
+          {
+            "name": "fund_annual_pct",
+            "dataType": "double",
+            "sourceColumn": "fund_annual_pct",
+            "summarizeBy": "none",
+            "lineageTag": "5b6133bf-6f03-4ddb-9d41-9b337aac0f84",
+            "formatString": "0.00"
+          },
+          {
+            "name": "benchmark_annual_pct",
+            "dataType": "double",
+            "sourceColumn": "benchmark_annual_pct",
+            "summarizeBy": "none",
+            "lineageTag": "82c12e9f-6223-4058-92b9-f7661e86b925",
+            "formatString": "0.00"
+          },
+          {
+            "name": "benchmark",
+            "dataType": "string",
+            "sourceColumn": "benchmark",
+            "summarizeBy": "none",
+            "lineageTag": "486bb043-9909-4927-9a64-eb570ce6eaa0"
+          },
+          {
+            "name": "source_url",
+            "dataType": "string",
+            "sourceColumn": "source_url",
+            "summarizeBy": "none",
+            "lineageTag": "31dd5e71-4fb0-41b4-bef2-3c26a5746e28"
+          },
+          {
+            "name": "tracking_difference_pp",
+            "dataType": "double",
+            "sourceColumn": "tracking_difference_pp",
+            "summarizeBy": "none",
+            "lineageTag": "4dc27240-7a64-4fe2-88b9-86e3494640bb",
+            "formatString": "0.00"
+          },
+          {
+            "name": "fund_growth_10000",
+            "dataType": "double",
+            "sourceColumn": "fund_growth_10000",
+            "summarizeBy": "none",
+            "lineageTag": "5df5a522-bfda-46b1-8cca-caab6b03f68c",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "benchmark_growth_10000",
+            "dataType": "double",
+            "sourceColumn": "benchmark_growth_10000",
+            "summarizeBy": "none",
+            "lineageTag": "f2f9fbe2-11d3-4b90-b2b0-2d84ce14e962",
+            "formatString": "#,0.00"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Three year fund CAGR",
+            "expression": "CALCULATE(SELECTEDVALUE('fund_comparison'[fund_annual_pct]), 'fund_comparison'[period_years] = 3) / 100",
+            "formatString": "0.00%",
+            "lineageTag": "ecb994a7-9ca6-43c1-955a-03a92d752481"
+          },
+          {
+            "name": "Three year benchmark CAGR",
+            "expression": "CALCULATE(SELECTEDVALUE('fund_comparison'[benchmark_annual_pct]), 'fund_comparison'[period_years] = 3) / 100",
+            "formatString": "0.00%",
+            "lineageTag": "743b36d5-85f2-4a15-869a-1339712a2a6a"
+          },
+          {
+            "name": "Expense ratio",
+            "expression": "SELECTEDVALUE('fund_comparison'[ter_pct]) / 100",
+            "formatString": "0.00%",
+            "lineageTag": "99326633-b933-4be0-a298-9872a644de6e"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fund_comparison",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\fund_comparison.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"as_of\", \"nav_inr\", \"ter_pct\", \"aum_cr\", \"period_years\", \"fund_annual_pct\", \"benchmark_annual_pct\", \"tracking_difference_pp\", \"fund_growth_10000\", \"benchmark_growth_10000\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"fund\", type text}, {\"plan\", type text}, {\"as_of\", type date}, {\"nav_inr\", type number}, {\"ter_pct\", type number}, {\"aum_cr\", type number}, {\"period_years\", Int64.Type}, {\"fund_annual_pct\", type number}, {\"benchmark_annual_pct\", type number}, {\"benchmark\", type text}, {\"source_url\", type text}, {\"tracking_difference_pp\", type number}, {\"fund_growth_10000\", type number}, {\"benchmark_growth_10000\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"fund\", \"plan\", \"as_of\", \"nav_inr\", \"ter_pct\", \"aum_cr\", \"period_years\", \"fund_annual_pct\", \"benchmark_annual_pct\", \"benchmark\", \"source_url\", \"tracking_difference_pp\", \"fund_growth_10000\", \"benchmark_growth_10000\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "backtest_path",
+        "lineageTag": "8322b1df-8474-45e2-9d37-2bdc911c851b",
+        "columns": [
+          {
+            "name": "strategy",
+            "dataType": "string",
+            "sourceColumn": "strategy",
+            "summarizeBy": "none",
+            "lineageTag": "693e5f07-44cc-4328-a852-70b3c45ef377"
+          },
+          {
+            "name": "month_end",
+            "dataType": "dateTime",
+            "sourceColumn": "month_end",
+            "summarizeBy": "none",
+            "lineageTag": "f94918df-fc9b-4469-ad84-bdde8dbef62f",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "training_through",
+            "dataType": "dateTime",
+            "sourceColumn": "training_through",
+            "summarizeBy": "none",
+            "lineageTag": "46cba223-02af-4e70-bbc3-af2eb40b3073",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "N50",
+            "dataType": "double",
+            "sourceColumn": "N50",
+            "summarizeBy": "none",
+            "lineageTag": "366918e7-d9e7-40ab-9c3f-1d2d413b67b6",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NN50",
+            "dataType": "double",
+            "sourceColumn": "NN50",
+            "summarizeBy": "none",
+            "lineageTag": "8f8388c0-19c1-491c-849c-fcc99a0804d0",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NM150",
+            "dataType": "double",
+            "sourceColumn": "NM150",
+            "summarizeBy": "none",
+            "lineageTag": "a5d4adbe-6c4d-444e-a1b8-43a65b0d0c78",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "NS250",
+            "dataType": "double",
+            "sourceColumn": "NS250",
+            "summarizeBy": "none",
+            "lineageTag": "eff62dd5-bccf-4024-99cc-ac2165ad8c76",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "turnover",
+            "dataType": "double",
+            "sourceColumn": "turnover",
+            "summarizeBy": "none",
+            "lineageTag": "02a53ad5-6875-463c-a80a-ed72144b45bb",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "gross_return",
+            "dataType": "double",
+            "sourceColumn": "gross_return",
+            "summarizeBy": "none",
+            "lineageTag": "7dd50320-32be-4217-ac98-6d0c4748d4b9",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "net_return",
+            "dataType": "double",
+            "sourceColumn": "net_return",
+            "summarizeBy": "none",
+            "lineageTag": "353439fc-b4e5-4a5a-b72b-61e68e4e8b90",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "wealth_inr",
+            "dataType": "double",
+            "sourceColumn": "wealth_inr",
+            "summarizeBy": "none",
+            "lineageTag": "90e53d12-7dd5-4956-b5f2-3d38b445bb54",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "benchmark_return",
+            "dataType": "double",
+            "sourceColumn": "benchmark_return",
+            "summarizeBy": "none",
+            "lineageTag": "15c08831-645e-465e-b309-5b5837ea43d1",
+            "formatString": "0.00%"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Selected monthly wealth INR",
+            "expression": "IF(ISFILTERED('backtest_path'[strategy]), SELECTEDVALUE('backtest_path'[wealth_inr]), CALCULATE(SELECTEDVALUE('backtest_path'[wealth_inr]), 'backtest_path'[strategy] = \"equal_weight\"))",
+            "formatString": "#,0.00",
+            "lineageTag": "8373ee75-5eef-416b-907d-1ed95d0c8810"
+          },
+          {
+            "name": "Selected monthly net return",
+            "expression": "IF(ISFILTERED('backtest_path'[strategy]), SELECTEDVALUE('backtest_path'[net_return]), CALCULATE(SELECTEDVALUE('backtest_path'[net_return]), 'backtest_path'[strategy] = \"equal_weight\"))",
+            "formatString": "0.00%",
+            "lineageTag": "8b203f66-17c1-4096-9d46-d05dea2d04b4"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "backtest_path",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\backtest_path.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"month_end\", \"training_through\", \"N50\", \"NN50\", \"NM150\", \"NS250\", \"turnover\", \"gross_return\", \"net_return\", \"wealth_inr\", \"benchmark_return\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"strategy\", type text}, {\"month_end\", type date}, {\"training_through\", type date}, {\"N50\", type number}, {\"NN50\", type number}, {\"NM150\", type number}, {\"NS250\", type number}, {\"turnover\", type number}, {\"gross_return\", type number}, {\"net_return\", type number}, {\"wealth_inr\", type number}, {\"benchmark_return\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"strategy\", \"month_end\", \"training_through\", \"N50\", \"NN50\", \"NM150\", \"NS250\", \"turnover\", \"gross_return\", \"net_return\", \"wealth_inr\", \"benchmark_return\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "backtest_summary",
+        "lineageTag": "4285770d-086b-4de6-a456-88169250439b",
+        "columns": [
+          {
+            "name": "strategy",
+            "dataType": "string",
+            "sourceColumn": "strategy",
+            "summarizeBy": "none",
+            "lineageTag": "3e74e572-6516-4dc9-8bf1-6a65666ad413"
+          },
+          {
+            "name": "months",
+            "dataType": "int64",
+            "sourceColumn": "months",
+            "summarizeBy": "none",
+            "lineageTag": "cb130832-15ef-4c5c-b922-f5b4f5b5741b",
+            "formatString": "0"
+          },
+          {
+            "name": "cumulative",
+            "dataType": "double",
+            "sourceColumn": "cumulative",
+            "summarizeBy": "none",
+            "lineageTag": "5181b8ff-3c88-44b2-8451-58646fe10095",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "cagr",
+            "dataType": "double",
+            "sourceColumn": "cagr",
+            "summarizeBy": "none",
+            "lineageTag": "0cc82015-7c4e-48bc-9ee2-2c8175ffe7e0",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "annual_arithmetic",
+            "dataType": "double",
+            "sourceColumn": "annual_arithmetic",
+            "summarizeBy": "none",
+            "lineageTag": "c428f003-af65-4086-9558-bf1b20b2ab82",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "annual_vol",
+            "dataType": "double",
+            "sourceColumn": "annual_vol",
+            "summarizeBy": "none",
+            "lineageTag": "774d6852-d9c8-4ca3-8df7-a15106c1f25e",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "benchmark_cagr",
+            "dataType": "double",
+            "sourceColumn": "benchmark_cagr",
+            "summarizeBy": "none",
+            "lineageTag": "ba428110-b599-4103-985d-1aad0846556d",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "beta",
+            "dataType": "double",
+            "sourceColumn": "beta",
+            "summarizeBy": "none",
+            "lineageTag": "5ae120c9-2fd2-4573-936b-674c0b4cfc5d",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "jensen_alpha_annual",
+            "dataType": "double",
+            "sourceColumn": "jensen_alpha_annual",
+            "summarizeBy": "none",
+            "lineageTag": "4b9ebfe4-36ab-4cf0-a898-28f3773271b6",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "capm_fitted_return_annual",
+            "dataType": "double",
+            "sourceColumn": "capm_fitted_return_annual",
+            "summarizeBy": "none",
+            "lineageTag": "5294bed1-fcc7-48bd-a537-41bba29c3fd1",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "sharpe",
+            "dataType": "double",
+            "sourceColumn": "sharpe",
+            "summarizeBy": "none",
+            "lineageTag": "923d7c97-1b25-45a5-b173-7da8069f491e",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "sortino",
+            "dataType": "double",
+            "sourceColumn": "sortino",
+            "summarizeBy": "none",
+            "lineageTag": "1426dea4-28d4-4f19-aeb9-693181355295",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "treynor",
+            "dataType": "double",
+            "sourceColumn": "treynor",
+            "summarizeBy": "none",
+            "lineageTag": "947fe4e1-c0be-42c3-a081-28a6409d60d7",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "tracking_error",
+            "dataType": "double",
+            "sourceColumn": "tracking_error",
+            "summarizeBy": "none",
+            "lineageTag": "825eeac5-1874-4fbf-9b54-ba2a48fb982e",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "information_ratio",
+            "dataType": "double",
+            "sourceColumn": "information_ratio",
+            "summarizeBy": "none",
+            "lineageTag": "d784c5c0-49f4-41b4-9814-ed4e9d769c1c",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "max_drawdown",
+            "dataType": "double",
+            "sourceColumn": "max_drawdown",
+            "summarizeBy": "none",
+            "lineageTag": "78b2d547-d434-4589-b8e4-aa7e9b1b93c9",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "downside_dev",
+            "dataType": "double",
+            "sourceColumn": "downside_dev",
+            "summarizeBy": "none",
+            "lineageTag": "4aa266cd-1a31-4a67-b25a-ee2081f886cf",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "ending_wealth",
+            "dataType": "double",
+            "sourceColumn": "ending_wealth",
+            "summarizeBy": "none",
+            "lineageTag": "090d6b44-2f2f-4184-96e1-cc4d6f816d42",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "total_turnover",
+            "dataType": "double",
+            "sourceColumn": "total_turnover",
+            "summarizeBy": "none",
+            "lineageTag": "5eea5f79-6501-4795-973e-661f0d61c483",
+            "formatString": "0.00%"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ending wealth INR",
+            "expression": "SELECTEDVALUE('backtest_summary'[ending_wealth])",
+            "formatString": "#,0.00",
+            "lineageTag": "4a9eeabb-2256-42bb-a013-9c63af40b20e"
+          },
+          {
+            "name": "Backtest CAGR",
+            "expression": "SELECTEDVALUE('backtest_summary'[cagr])",
+            "formatString": "0.00%",
+            "lineageTag": "eebe4349-1a9d-4929-bc17-9f3ac622bed7"
+          },
+          {
+            "name": "Backtest volatility",
+            "expression": "SELECTEDVALUE('backtest_summary'[annual_vol])",
+            "formatString": "0.00%",
+            "lineageTag": "cb29dcfe-3a9f-42cc-8c1b-08839904c14e"
+          },
+          {
+            "name": "Selected ending wealth INR",
+            "expression": "IF(ISFILTERED('backtest_summary'[strategy]), SELECTEDVALUE('backtest_summary'[ending_wealth]), CALCULATE(SELECTEDVALUE('backtest_summary'[ending_wealth]), 'backtest_summary'[strategy] = \"equal_weight\"))",
+            "formatString": "#,0.00",
+            "lineageTag": "f85ab46d-8ffb-4fb7-84b0-3a59e6481bb8"
+          },
+          {
+            "name": "Selected backtest CAGR",
+            "expression": "IF(ISFILTERED('backtest_summary'[strategy]), SELECTEDVALUE('backtest_summary'[cagr]), CALCULATE(SELECTEDVALUE('backtest_summary'[cagr]), 'backtest_summary'[strategy] = \"equal_weight\"))",
+            "formatString": "0.00%",
+            "lineageTag": "e7b54a0b-4940-4500-9c4b-7dd4acd0ad37"
+          },
+          {
+            "name": "Benchmark ending wealth INR",
+            "expression": "CALCULATE(SELECTEDVALUE('backtest_summary'[ending_wealth]), REMOVEFILTERS('backtest_summary'[strategy]), 'backtest_summary'[strategy] = \"N500_benchmark\")",
+            "formatString": "#,0.00",
+            "lineageTag": "22f3ca27-6627-4e82-a5f8-edfe623517f6"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "backtest_summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\backtest_summary.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"months\", \"cumulative\", \"cagr\", \"annual_arithmetic\", \"annual_vol\", \"benchmark_cagr\", \"beta\", \"jensen_alpha_annual\", \"capm_fitted_return_annual\", \"sharpe\", \"sortino\", \"treynor\", \"tracking_error\", \"information_ratio\", \"max_drawdown\", \"downside_dev\", \"ending_wealth\", \"total_turnover\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"strategy\", type text}, {\"months\", Int64.Type}, {\"cumulative\", type number}, {\"cagr\", type number}, {\"annual_arithmetic\", type number}, {\"annual_vol\", type number}, {\"benchmark_cagr\", type number}, {\"beta\", type number}, {\"jensen_alpha_annual\", type number}, {\"capm_fitted_return_annual\", type number}, {\"sharpe\", type number}, {\"sortino\", type number}, {\"treynor\", type number}, {\"tracking_error\", type number}, {\"information_ratio\", type number}, {\"max_drawdown\", type number}, {\"downside_dev\", type number}, {\"ending_wealth\", type number}, {\"total_turnover\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"strategy\", \"months\", \"cumulative\", \"cagr\", \"annual_arithmetic\", \"annual_vol\", \"benchmark_cagr\", \"beta\", \"jensen_alpha_annual\", \"capm_fitted_return_annual\", \"sharpe\", \"sortino\", \"treynor\", \"tracking_error\", \"information_ratio\", \"max_drawdown\", \"downside_dev\", \"ending_wealth\", \"total_turnover\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ml_predictions",
+        "lineageTag": "efff40e3-a082-4307-b6d6-b03befb71fbe",
+        "columns": [
+          {
+            "name": "month_end",
+            "dataType": "dateTime",
+            "sourceColumn": "month_end",
+            "summarizeBy": "none",
+            "lineageTag": "f227eb10-a783-45ba-bdef-6994b0c411b7",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "asset_id",
+            "dataType": "string",
+            "sourceColumn": "asset_id",
+            "summarizeBy": "none",
+            "lineageTag": "204786b0-2786-4ca4-86ba-125651107635"
+          },
+          {
+            "name": "predicted",
+            "dataType": "double",
+            "sourceColumn": "predicted",
+            "summarizeBy": "none",
+            "lineageTag": "a8da7f64-ea3b-4ac4-b56e-41067739950f",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "actual",
+            "dataType": "double",
+            "sourceColumn": "actual",
+            "summarizeBy": "none",
+            "lineageTag": "49259a2f-6a16-4c3c-a566-c97e7e5b891a",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "training_through",
+            "dataType": "dateTime",
+            "sourceColumn": "training_through",
+            "summarizeBy": "none",
+            "lineageTag": "940b5634-84d8-4508-be14-208e92b74f80",
+            "formatString": "yyyy-MM-dd"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "ml_predictions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\ml_predictions.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"month_end\", \"predicted\", \"actual\", \"training_through\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"month_end\", type date}, {\"asset_id\", type text}, {\"predicted\", type number}, {\"actual\", type number}, {\"training_through\", type date}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"month_end\", \"asset_id\", \"predicted\", \"actual\", \"training_through\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ml_summary",
+        "lineageTag": "7e4ae488-bfa5-43ce-9e47-137203700962",
+        "columns": [
+          {
+            "name": "model",
+            "dataType": "string",
+            "sourceColumn": "model",
+            "summarizeBy": "none",
+            "lineageTag": "550ef501-b628-4096-9474-a7c7b2ee3abb"
+          },
+          {
+            "name": "predictions",
+            "dataType": "int64",
+            "sourceColumn": "predictions",
+            "summarizeBy": "none",
+            "lineageTag": "1ca48a60-652a-461f-bf1f-792a90f6e45b",
+            "formatString": "0"
+          },
+          {
+            "name": "rmse",
+            "dataType": "double",
+            "sourceColumn": "rmse",
+            "summarizeBy": "none",
+            "lineageTag": "91618493-73ca-4c19-ac55-bb406fa5c5ec",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "zero_baseline_rmse",
+            "dataType": "double",
+            "sourceColumn": "zero_baseline_rmse",
+            "summarizeBy": "none",
+            "lineageTag": "75cddadb-ffc7-4e01-b745-6cf22cc464ae",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "direction_accuracy",
+            "dataType": "double",
+            "sourceColumn": "direction_accuracy",
+            "summarizeBy": "none",
+            "lineageTag": "e90accf6-b624-4b01-a9f6-5c3c570cc5c7",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "scope",
+            "dataType": "string",
+            "sourceColumn": "scope",
+            "summarizeBy": "none",
+            "lineageTag": "ce56b906-d111-4c87-b5cf-6398b86dd410"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ridge RMSE",
+            "expression": "SELECTEDVALUE('ml_summary'[rmse])",
+            "formatString": "0.00%",
+            "lineageTag": "9d001a1b-132a-41a4-a371-7e08df69d4dc"
+          },
+          {
+            "name": "Zero baseline RMSE",
+            "expression": "SELECTEDVALUE('ml_summary'[zero_baseline_rmse])",
+            "formatString": "0.00%",
+            "lineageTag": "462fc9cc-ec5b-4864-a6f2-a193a243373c"
+          },
+          {
+            "name": "Directional accuracy",
+            "expression": "SELECTEDVALUE('ml_summary'[direction_accuracy])",
+            "formatString": "0.00%",
+            "lineageTag": "686f0eb6-ed9f-430b-83b9-f38eebdc5a5f"
+          },
+          {
+            "name": "Test predictions",
+            "expression": "SELECTEDVALUE('ml_summary'[predictions])",
+            "formatString": "0",
+            "lineageTag": "56c13eef-8645-4b76-b0a4-cff3d4470732"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ml_summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\ml_summary.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"predictions\", \"rmse\", \"zero_baseline_rmse\", \"direction_accuracy\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"model\", type text}, {\"predictions\", Int64.Type}, {\"rmse\", type number}, {\"zero_baseline_rmse\", type number}, {\"direction_accuracy\", type number}, {\"scope\", type text}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"model\", \"predictions\", \"rmse\", \"zero_baseline_rmse\", \"direction_accuracy\", \"scope\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "validation",
+        "lineageTag": "80c9d50b-5252-4d8c-a52b-f1d9571fd826",
+        "columns": [
+          {
+            "name": "check",
+            "dataType": "string",
+            "sourceColumn": "check",
+            "summarizeBy": "none",
+            "lineageTag": "498c8ec2-7574-44ba-b926-70dbeac47530"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none",
+            "lineageTag": "60645cef-5442-420e-b4b6-836ab1b2af03"
+          },
+          {
+            "name": "detail",
+            "dataType": "string",
+            "sourceColumn": "detail",
+            "summarizeBy": "none",
+            "lineageTag": "df034842-8c00-4ae4-bce4-8f46d79a0424"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Failed checks",
+            "expression": "COALESCE(CALCULATE(COUNTROWS('validation'), 'validation'[status] <> \"PASS\"), 0)",
+            "formatString": "0",
+            "lineageTag": "a3edd649-ed8c-4a28-91ca-6da3de6acd69"
+          },
+          {
+            "name": "Passed checks",
+            "expression": "COALESCE(CALCULATE(COUNTROWS('validation'), 'validation'[status] = \"PASS\"), 0)",
+            "formatString": "0",
+            "lineageTag": "36127df1-3785-4998-b779-8d6286363649"
+          },
+          {
+            "name": "Validation checks",
+            "expression": "COUNTROWS('validation')",
+            "formatString": "0",
+            "lineageTag": "083fd5be-5a22-44e3-b71b-aef402b1a4d8"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "validation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module3_Final\\output\\validation.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Headers,",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"check\", type text}, {\"status\", type text}, {\"detail\", type text}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"check\", \"status\", \"detail\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"market\", \"assumptions\", \"covariance\", \"allocations\", \"efficient_frontier\", \"allocation_sensitivity\", \"capital_allocation_line\", \"performance\", \"factor_exposures\", \"tail_risk\", \"stress_tests\", \"fund_comparison\", \"backtest_path\", \"backtest_summary\", \"ml_predictions\", \"ml_summary\", \"validation\"]"
+      }
+    ]
+  }
+}

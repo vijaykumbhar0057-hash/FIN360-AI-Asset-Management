@@ -1,0 +1,179 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "67f640c0539848e58ea1",
+  "position": {
+    "x": 650,
+    "y": 230,
+    "z": 7000,
+    "width": 610,
+    "height": 250,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocations"
+                    }
+                  },
+                  "Property": "strategy"
+                }
+              },
+              "queryRef": "allocations.strategy",
+              "nativeQueryRef": "strategy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocations"
+                    }
+                  },
+                  "Property": "N50"
+                }
+              },
+              "queryRef": "allocations.N50",
+              "nativeQueryRef": "N50"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocations"
+                    }
+                  },
+                  "Property": "NN50"
+                }
+              },
+              "queryRef": "allocations.NN50",
+              "nativeQueryRef": "NN50"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocations"
+                    }
+                  },
+                  "Property": "NM150"
+                }
+              },
+              "queryRef": "allocations.NM150",
+              "nativeQueryRef": "NM150"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocations"
+                    }
+                  },
+                  "Property": "NS250"
+                }
+              },
+              "queryRef": "allocations.NS250",
+              "nativeQueryRef": "NS250"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocations"
+                    }
+                  },
+                  "Property": "N50_risk_share"
+                }
+              },
+              "queryRef": "allocations.N50_risk_share",
+              "nativeQueryRef": "N50_risk_share"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocations"
+                    }
+                  },
+                  "Property": "NN50_risk_share"
+                }
+              },
+              "queryRef": "allocations.NN50_risk_share",
+              "nativeQueryRef": "NN50_risk_share"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocations"
+                    }
+                  },
+                  "Property": "NM150_risk_share"
+                }
+              },
+              "queryRef": "allocations.NM150_risk_share",
+              "nativeQueryRef": "NM150_risk_share"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocations"
+                    }
+                  },
+                  "Property": "NS250_risk_share"
+                }
+              },
+              "queryRef": "allocations.NS250_risk_share",
+              "nativeQueryRef": "NS250_risk_share"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Capital weights and model risk shares'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

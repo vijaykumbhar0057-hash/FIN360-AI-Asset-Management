@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "cd32a63ee860415eae9c",
+  "position": {
+    "x": 20,
+    "y": 16,
+    "z": 1000,
+    "width": 820,
+    "height": 330,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_comparison"
+                    }
+                  },
+                  "Property": "fund"
+                }
+              },
+              "queryRef": "fund_comparison.fund",
+              "nativeQueryRef": "fund",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_comparison"
+                    }
+                  },
+                  "Property": "Three year fund CAGR"
+                }
+              },
+              "queryRef": "fund_comparison.Three year fund CAGR",
+              "nativeQueryRef": "Three year fund CAGR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_comparison"
+                    }
+                  },
+                  "Property": "Three year benchmark CAGR"
+                }
+              },
+              "queryRef": "fund_comparison.Three year benchmark CAGR",
+              "nativeQueryRef": "Three year benchmark CAGR"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Published three-year CAGR | 31 July 2026'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

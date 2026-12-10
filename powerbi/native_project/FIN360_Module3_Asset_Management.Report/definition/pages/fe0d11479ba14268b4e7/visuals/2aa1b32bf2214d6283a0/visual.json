@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "2aa1b32bf2214d6283a0",
+  "position": {
+    "x": 20,
+    "y": 485,
+    "z": 6000,
+    "width": 1240,
+    "height": 215,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_summary"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "ml_summary.model",
+              "nativeQueryRef": "model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_summary"
+                    }
+                  },
+                  "Property": "predictions"
+                }
+              },
+              "queryRef": "ml_summary.predictions",
+              "nativeQueryRef": "predictions"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_summary"
+                    }
+                  },
+                  "Property": "rmse"
+                }
+              },
+              "queryRef": "ml_summary.rmse",
+              "nativeQueryRef": "rmse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_summary"
+                    }
+                  },
+                  "Property": "zero_baseline_rmse"
+                }
+              },
+              "queryRef": "ml_summary.zero_baseline_rmse",
+              "nativeQueryRef": "zero_baseline_rmse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_summary"
+                    }
+                  },
+                  "Property": "direction_accuracy"
+                }
+              },
+              "queryRef": "ml_summary.direction_accuracy",
+              "nativeQueryRef": "direction_accuracy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml_summary"
+                    }
+                  },
+                  "Property": "scope"
+                }
+              },
+              "queryRef": "ml_summary.scope",
+              "nativeQueryRef": "scope"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scope | no validated alpha'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "9a20d5e89c7048e0a3f5",
+  "position": {
+    "x": 20,
+    "y": 445,
+    "z": 7000,
+    "width": 1240,
+    "height": 255,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "backtest_summary"
+                    }
+                  },
+                  "Property": "strategy"
+                }
+              },
+              "queryRef": "backtest_summary.strategy",
+              "nativeQueryRef": "strategy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "backtest_summary"
+                    }
+                  },
+                  "Property": "months"
+                }
+              },
+              "queryRef": "backtest_summary.months",
+              "nativeQueryRef": "months"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "backtest_summary"
+                    }
+                  },
+                  "Property": "ending_wealth"
+                }
+              },
+              "queryRef": "backtest_summary.ending_wealth",
+              "nativeQueryRef": "ending_wealth"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "backtest_summary"
+                    }
+                  },
+                  "Property": "cumulative"
+                }
+              },
+              "queryRef": "backtest_summary.cumulative",
+              "nativeQueryRef": "cumulative"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "backtest_summary"
+                    }
+                  },
+                  "Property": "cagr"
+                }
+              },
+              "queryRef": "backtest_summary.cagr",
+              "nativeQueryRef": "cagr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "backtest_summary"
+                    }
+                  },
+                  "Property": "annual_vol"
+                }
+              },
+              "queryRef": "backtest_summary.annual_vol",
+              "nativeQueryRef": "annual_vol"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "backtest_summary"
+                    }
+                  },
+                  "Property": "max_drawdown"
+                }
+              },
+              "queryRef": "backtest_summary.max_drawdown",
+              "nativeQueryRef": "max_drawdown"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "backtest_summary"
+                    }
+                  },
+                  "Property": "sharpe"
+                }
+              },
+              "queryRef": "backtest_summary.sharpe",
+              "nativeQueryRef": "sharpe"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "backtest_summary"
+                    }
+                  },
+                  "Property": "total_turnover"
+                }
+              },
+              "queryRef": "backtest_summary.total_turnover",
+              "nativeQueryRef": "total_turnover"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'16-month walk-forward comparison | costs applied to model strategies'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

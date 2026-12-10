@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "9e03af470c6c4350a2ba",
+  "position": {
+    "x": 650,
+    "y": 130,
+    "z": 6000,
+    "width": 610,
+    "height": 280,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "asset_id"
+                }
+              },
+              "queryRef": "performance.asset_id",
+              "nativeQueryRef": "asset_id",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "Historical sharpe"
+                }
+              },
+              "queryRef": "performance.Historical sharpe",
+              "nativeQueryRef": "Historical sharpe"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "Historical sortino"
+                }
+              },
+              "queryRef": "performance.Historical sortino",
+              "nativeQueryRef": "Historical sortino"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Historical Sharpe and Sortino'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

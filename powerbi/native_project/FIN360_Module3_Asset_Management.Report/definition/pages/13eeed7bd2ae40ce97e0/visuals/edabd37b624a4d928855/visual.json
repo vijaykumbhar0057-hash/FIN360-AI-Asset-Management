@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "edabd37b624a4d928855",
+  "position": {
+    "x": 20,
+    "y": 130,
+    "z": 3000,
+    "width": 610,
+    "height": 350,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "efficient_frontier"
+                    }
+                  },
+                  "Property": "strategy"
+                }
+              },
+              "queryRef": "efficient_frontier.strategy",
+              "nativeQueryRef": "strategy",
+              "active": true
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "efficient_frontier"
+                    }
+                  },
+                  "Property": "Frontier volatility"
+                }
+              },
+              "queryRef": "efficient_frontier.Frontier volatility",
+              "nativeQueryRef": "Frontier volatility"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "efficient_frontier"
+                    }
+                  },
+                  "Property": "Frontier expected return"
+                }
+              },
+              "queryRef": "efficient_frontier.Frontier expected return",
+              "nativeQueryRef": "Frontier expected return"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Efficient frontier | X fitted annual risk, Y assumed annual return'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

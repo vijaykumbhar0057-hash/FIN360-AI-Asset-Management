@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "20045142a2fd406faa9b",
+  "position": {
+    "x": 635,
+    "y": 445,
+    "z": 6000,
+    "width": 625,
+    "height": 255,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress_tests"
+                    }
+                  },
+                  "Property": "scenario"
+                }
+              },
+              "queryRef": "stress_tests.scenario",
+              "nativeQueryRef": "scenario"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress_tests"
+                    }
+                  },
+                  "Property": "N50"
+                }
+              },
+              "queryRef": "stress_tests.N50",
+              "nativeQueryRef": "N50"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress_tests"
+                    }
+                  },
+                  "Property": "NN50"
+                }
+              },
+              "queryRef": "stress_tests.NN50",
+              "nativeQueryRef": "NN50"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress_tests"
+                    }
+                  },
+                  "Property": "NM150"
+                }
+              },
+              "queryRef": "stress_tests.NM150",
+              "nativeQueryRef": "NM150"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress_tests"
+                    }
+                  },
+                  "Property": "NS250"
+                }
+              },
+              "queryRef": "stress_tests.NS250",
+              "nativeQueryRef": "NS250"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress_tests"
+                    }
+                  },
+                  "Property": "portfolio_return"
+                }
+              },
+              "queryRef": "stress_tests.portfolio_return",
+              "nativeQueryRef": "portfolio_return"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress_tests"
+                    }
+                  },
+                  "Property": "pnl_inr"
+                }
+              },
+              "queryRef": "stress_tests.pnl_inr",
+              "nativeQueryRef": "pnl_inr"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Illustrative stress assumptions'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

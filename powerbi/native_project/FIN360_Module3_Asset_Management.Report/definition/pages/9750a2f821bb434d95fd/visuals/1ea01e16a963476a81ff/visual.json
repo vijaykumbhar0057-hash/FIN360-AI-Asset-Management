@@ -1,0 +1,193 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "1ea01e16a963476a81ff",
+  "position": {
+    "x": 20,
+    "y": 360,
+    "z": 3000,
+    "width": 1240,
+    "height": 340,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_comparison"
+                    }
+                  },
+                  "Property": "fund"
+                }
+              },
+              "queryRef": "fund_comparison.fund",
+              "nativeQueryRef": "fund"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_comparison"
+                    }
+                  },
+                  "Property": "plan"
+                }
+              },
+              "queryRef": "fund_comparison.plan",
+              "nativeQueryRef": "plan"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_comparison"
+                    }
+                  },
+                  "Property": "as_of"
+                }
+              },
+              "queryRef": "fund_comparison.as_of",
+              "nativeQueryRef": "as_of"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_comparison"
+                    }
+                  },
+                  "Property": "period_years"
+                }
+              },
+              "queryRef": "fund_comparison.period_years",
+              "nativeQueryRef": "period_years"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_comparison"
+                    }
+                  },
+                  "Property": "ter_pct"
+                }
+              },
+              "queryRef": "fund_comparison.ter_pct",
+              "nativeQueryRef": "ter_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_comparison"
+                    }
+                  },
+                  "Property": "fund_annual_pct"
+                }
+              },
+              "queryRef": "fund_comparison.fund_annual_pct",
+              "nativeQueryRef": "fund_annual_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_comparison"
+                    }
+                  },
+                  "Property": "benchmark_annual_pct"
+                }
+              },
+              "queryRef": "fund_comparison.benchmark_annual_pct",
+              "nativeQueryRef": "benchmark_annual_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_comparison"
+                    }
+                  },
+                  "Property": "tracking_difference_pp"
+                }
+              },
+              "queryRef": "fund_comparison.tracking_difference_pp",
+              "nativeQueryRef": "tracking_difference_pp"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_comparison"
+                    }
+                  },
+                  "Property": "aum_cr"
+                }
+              },
+              "queryRef": "fund_comparison.aum_cr",
+              "nativeQueryRef": "aum_cr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fund_comparison"
+                    }
+                  },
+                  "Property": "nav_inr"
+                }
+              },
+              "queryRef": "fund_comparison.nav_inr",
+              "nativeQueryRef": "nav_inr"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Published horizons | returns and TER already in percent units; tracking difference in pp'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+data/
+output*/
+legacy/
+*.xlsx
+*.sqlite
+*.pbix
+.env
+.pbi/
+*.pbit
+output/

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "29580fac8824470183ea",
+  "position": {
+    "x": 645,
+    "y": 130,
+    "z": 6000,
+    "width": 615,
+    "height": 570,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "assumptions"
+                    }
+                  },
+                  "Property": "parameter"
+                }
+              },
+              "queryRef": "assumptions.parameter",
+              "nativeQueryRef": "parameter"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "assumptions"
+                    }
+                  },
+                  "Property": "value"
+                }
+              },
+              "queryRef": "assumptions.value",
+              "nativeQueryRef": "value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "assumptions"
+                    }
+                  },
+                  "Property": "classification"
+                }
+              },
+              "queryRef": "assumptions.classification",
+              "nativeQueryRef": "classification"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "assumptions"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "assumptions.source",
+              "nativeQueryRef": "source"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Illustrative assumptions | not market forecasts'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

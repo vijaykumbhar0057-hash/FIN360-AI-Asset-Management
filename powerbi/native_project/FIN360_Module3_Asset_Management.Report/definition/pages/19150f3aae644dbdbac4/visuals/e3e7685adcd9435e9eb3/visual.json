@@ -1,0 +1,221 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "e3e7685adcd9435e9eb3",
+  "position": {
+    "x": 20,
+    "y": 425,
+    "z": 7000,
+    "width": 1240,
+    "height": 275,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "asset_id"
+                }
+              },
+              "queryRef": "performance.asset_id",
+              "nativeQueryRef": "asset_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "months"
+                }
+              },
+              "queryRef": "performance.months",
+              "nativeQueryRef": "months"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "cagr"
+                }
+              },
+              "queryRef": "performance.cagr",
+              "nativeQueryRef": "cagr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "annual_vol"
+                }
+              },
+              "queryRef": "performance.annual_vol",
+              "nativeQueryRef": "annual_vol"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "beta"
+                }
+              },
+              "queryRef": "performance.beta",
+              "nativeQueryRef": "beta"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "jensen_alpha_annual"
+                }
+              },
+              "queryRef": "performance.jensen_alpha_annual",
+              "nativeQueryRef": "jensen_alpha_annual"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "sharpe"
+                }
+              },
+              "queryRef": "performance.sharpe",
+              "nativeQueryRef": "sharpe"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "sortino"
+                }
+              },
+              "queryRef": "performance.sortino",
+              "nativeQueryRef": "sortino"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "treynor"
+                }
+              },
+              "queryRef": "performance.treynor",
+              "nativeQueryRef": "treynor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "tracking_error"
+                }
+              },
+              "queryRef": "performance.tracking_error",
+              "nativeQueryRef": "tracking_error"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "information_ratio"
+                }
+              },
+              "queryRef": "performance.information_ratio",
+              "nativeQueryRef": "information_ratio"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "performance"
+                    }
+                  },
+                  "Property": "max_drawdown"
+                }
+              },
+              "queryRef": "performance.max_drawdown",
+              "nativeQueryRef": "max_drawdown"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Risk-adjusted ratios | historical estimates, assumed 6% effective annual cash rate'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

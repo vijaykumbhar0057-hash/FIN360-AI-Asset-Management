@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "0e2534e399854ef88cac",
+  "position": {
+    "x": 645,
+    "y": 350,
+    "z": 3000,
+    "width": 615,
+    "height": 350,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factor_exposures"
+                    }
+                  },
+                  "Property": "asset_id"
+                }
+              },
+              "queryRef": "factor_exposures.asset_id",
+              "nativeQueryRef": "asset_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factor_exposures"
+                    }
+                  },
+                  "Property": "intercept_annual"
+                }
+              },
+              "queryRef": "factor_exposures.intercept_annual",
+              "nativeQueryRef": "intercept_annual"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factor_exposures"
+                    }
+                  },
+                  "Property": "market_loading"
+                }
+              },
+              "queryRef": "factor_exposures.market_loading",
+              "nativeQueryRef": "market_loading"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factor_exposures"
+                    }
+                  },
+                  "Property": "size_spread_loading"
+                }
+              },
+              "queryRef": "factor_exposures.size_spread_loading",
+              "nativeQueryRef": "size_spread_loading"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factor_exposures"
+                    }
+                  },
+                  "Property": "r_squared"
+                }
+              },
+              "queryRef": "factor_exposures.r_squared",
+              "nativeQueryRef": "r_squared"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "factor_exposures"
+                    }
+                  },
+                  "Property": "observations"
+                }
+              },
+              "queryRef": "factor_exposures.observations",
+              "nativeQueryRef": "observations"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Factor regression and fit | no causal inference'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

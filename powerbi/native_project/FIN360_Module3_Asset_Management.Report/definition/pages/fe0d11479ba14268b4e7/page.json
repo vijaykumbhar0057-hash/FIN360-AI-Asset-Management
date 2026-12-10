@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "fe0d11479ba14268b4e7",
+  "displayName": "07 | Experimental ML",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 720
+}

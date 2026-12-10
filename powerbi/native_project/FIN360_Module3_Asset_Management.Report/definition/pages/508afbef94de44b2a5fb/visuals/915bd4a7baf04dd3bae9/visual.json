@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "915bd4a7baf04dd3bae9",
+  "position": {
+    "x": 20,
+    "y": 495,
+    "z": 8000,
+    "width": 1240,
+    "height": 205,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocation_sensitivity"
+                    }
+                  },
+                  "Property": "shrinkage"
+                }
+              },
+              "queryRef": "allocation_sensitivity.shrinkage",
+              "nativeQueryRef": "shrinkage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocation_sensitivity"
+                    }
+                  },
+                  "Property": "condition_inf"
+                }
+              },
+              "queryRef": "allocation_sensitivity.condition_inf",
+              "nativeQueryRef": "condition_inf"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocation_sensitivity"
+                    }
+                  },
+                  "Property": "N50"
+                }
+              },
+              "queryRef": "allocation_sensitivity.N50",
+              "nativeQueryRef": "N50"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocation_sensitivity"
+                    }
+                  },
+                  "Property": "NN50"
+                }
+              },
+              "queryRef": "allocation_sensitivity.NN50",
+              "nativeQueryRef": "NN50"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocation_sensitivity"
+                    }
+                  },
+                  "Property": "NM150"
+                }
+              },
+              "queryRef": "allocation_sensitivity.NM150",
+              "nativeQueryRef": "NM150"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocation_sensitivity"
+                    }
+                  },
+                  "Property": "NS250"
+                }
+              },
+              "queryRef": "allocation_sensitivity.NS250",
+              "nativeQueryRef": "NS250"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocation_sensitivity"
+                    }
+                  },
+                  "Property": "annual_vol"
+                }
+              },
+              "queryRef": "allocation_sensitivity.annual_vol",
+              "nativeQueryRef": "annual_vol"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "allocation_sensitivity"
+                    }
+                  },
+                  "Property": "sample_vol"
+                }
+              },
+              "queryRef": "allocation_sensitivity.sample_vol",
+              "nativeQueryRef": "sample_vol"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Covariance shrinkage sensitivity | capped GMV'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

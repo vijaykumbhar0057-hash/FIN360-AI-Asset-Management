@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "bafc412bf98c45e5ad0d",
+  "position": {
+    "x": 20,
+    "y": 445,
+    "z": 5000,
+    "width": 600,
+    "height": 255,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "tail_risk"
+                    }
+                  },
+                  "Property": "method"
+                }
+              },
+              "queryRef": "tail_risk.method",
+              "nativeQueryRef": "method"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "tail_risk"
+                    }
+                  },
+                  "Property": "confidence"
+                }
+              },
+              "queryRef": "tail_risk.confidence",
+              "nativeQueryRef": "confidence"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "tail_risk"
+                    }
+                  },
+                  "Property": "horizon"
+                }
+              },
+              "queryRef": "tail_risk.horizon",
+              "nativeQueryRef": "horizon"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "tail_risk"
+                    }
+                  },
+                  "Property": "var"
+                }
+              },
+              "queryRef": "tail_risk.var",
+              "nativeQueryRef": "var"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "tail_risk"
+                    }
+                  },
+                  "Property": "expected_shortfall"
+                }
+              },
+              "queryRef": "tail_risk.expected_shortfall",
+              "nativeQueryRef": "expected_shortfall"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "tail_risk"
+                    }
+                  },
+                  "Property": "var_inr"
+                }
+              },
+              "queryRef": "tail_risk.var_inr",
+              "nativeQueryRef": "var_inr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "tail_risk"
+                    }
+                  },
+                  "Property": "es_inr"
+                }
+              },
+              "queryRef": "tail_risk.es_inr",
+              "nativeQueryRef": "es_inr"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Method, confidence, horizon and INR loss estimates'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
